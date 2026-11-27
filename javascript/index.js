@@ -1,52 +1,3 @@
-// Files shown at the bottom of each tab.
-// To add a file: put it in the "files" folder, then add an entry to the
-// matching tab's list below, e.g.
-//   resume: [
-//     { name: "Resume", file: "files/resume.pdf", description: "Updated November 2026" },
-//   ],
-const FILES = {
-  about: [],
-  education: [],
-  experience: [],
-  resume: [],
-};
-
-for (const container of document.querySelectorAll(".tab-files")) {
-  const sectionFiles = FILES[container.dataset.section] || [];
-  const fileList = container.querySelector(".file-list");
-  container.querySelector(".empty-state").hidden = sectionFiles.length > 0;
-
-  for (const { name, file, description } of sectionFiles) {
-    const item = document.createElement("li");
-    item.className = "file-item";
-
-    const info = document.createElement("div");
-    info.className = "file-info";
-
-    const title = document.createElement("p");
-    title.className = "file-name";
-    title.textContent = name;
-    info.append(title);
-
-    if (description) {
-      const desc = document.createElement("p");
-      desc.className = "file-description";
-      desc.textContent = description;
-      info.append(desc);
-    }
-
-    const link = document.createElement("a");
-    link.className = "file-link";
-    link.href = file;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "Open";
-
-    item.append(info, link);
-    fileList.append(item);
-  }
-}
-
 const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
@@ -71,7 +22,7 @@ function selectTab(tab, moveFocus = false) {
 
 // Tabs are linkable: josephdonahue.net/#work opens the Work tab.
 const tabForHash = (hash) => tabs.find((tab) => `#${tab.dataset.hash}` === hash);
-const tabBar = document.querySelector(".tab-bar");
+const layout = document.querySelector(".layout");
 
 const initialTab = tabForHash(location.hash);
 if (initialTab) selectTab(initialTab);
@@ -87,7 +38,7 @@ for (const link of document.querySelectorAll('a[href^="#"]')) {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     selectTab(tab);
-    tabBar.scrollIntoView({ behavior: reduceMotionQuery.matches ? "auto" : "smooth" });
+    layout.scrollIntoView({ behavior: reduceMotionQuery.matches ? "auto" : "smooth" });
   });
 }
 
@@ -98,9 +49,11 @@ for (const [index, tab] of tabs.entries()) {
 
     switch (event.key) {
       case "ArrowRight":
+      case "ArrowDown":
         nextIndex = (index + 1) % tabs.length;
         break;
       case "ArrowLeft":
+      case "ArrowUp":
         nextIndex = (index - 1 + tabs.length) % tabs.length;
         break;
       case "Home":
@@ -281,12 +234,4 @@ if (scanCanvas) {
       draw(FAR + 1);
     }, 120);
   });
-}
-
-// Sticky tab bar: show the "JD" mark and a solid edge once the hero scrolls away.
-const hero = document.querySelector(".hero");
-if (hero && tabBar && "IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-    tabBar.classList.toggle("is-stuck", !entry.isIntersecting);
-  }).observe(hero);
 }
