@@ -592,99 +592,65 @@ p {
   line-height: 1.55;
 }
 
-/* Resume ----------------------------------------------------------------- */
+/* Resume: the PDF itself, shown as a sheet of paper -------------------- */
 .resume-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 32px;
-  padding-bottom: 28px;
-}
-
-.resume-summary {
-  max-width: 52ch;
-  margin: 12px 0 0;
-  color: #cfcfcf;
-}
-
-.button-ghost {
-  border: 1px solid var(--rule-strong);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.resume-row {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: 12px 32px;
-  padding: 28px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.resume-row h3 {
-  font-size: 17px;
-  color: var(--muted);
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.resume-item-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 20px;
+  gap: 16px 32px;
+  padding-bottom: 24px;
 }
 
-.resume-item-title {
-  margin: 0;
-  font: 700 19px/1.4 var(--font-sans);
-}
-
-.resume-item-title span {
-  display: block;
-  color: var(--muted);
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.resume-items {
-  display: grid;
-  gap: 28px;
-}
-
-.resume-row .entry-points {
-  margin-top: 14px;
-}
-
-.resume-note {
-  margin: 12px 0 0;
-  color: var(--muted);
-}
-
-.skill-list {
+.resume-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  align-items: center;
+  gap: 12px 28px;
 }
 
-.skill-list li {
-  padding: 7px 14px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  font: 500 15px/1.2 var(--font-sans);
+.resume-sheet {
+  max-width: 880px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rule), 0 32px 64px -32px rgba(0, 0, 0, 0.9);
+}
+
+.resume-pdf {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  border: 0;
+  background: #fff;
+}
+
+/* Phones can't show PDFs inline reliably, so they get a picture of the page
+   that opens the real PDF when tapped. */
+.resume-image {
+  display: none;
+}
+
+.resume-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 899px), (hover: none) {
+  .resume-pdf {
+    display: none;
+  }
+
+  .resume-image {
+    display: block;
+  }
 }
 
 .resume-footnote {
   max-width: none;
   margin: 0;
-  padding-top: 28px;
-  border-top: 1px solid var(--rule);
+  padding-top: 24px;
   color: var(--muted);
   font-size: 16px;
 }
@@ -964,8 +930,7 @@ a:focus-visible,
     grid-template-columns: 1fr;
   }
 
-  .class-card,
-  .resume-row {
+  .class-card {
     grid-template-columns: 1fr;
   }
 
@@ -1003,125 +968,6 @@ a:focus-visible,
   * {
     transition: none !important;
     animation: none !important;
-  }
-}
-
-/* Print: the Resume tab prints as a clean one-pager ----------------------- */
-@media print {
-  :root {
-    --ink: #000;
-    --muted: #444;
-    --rule: #ccc;
-    --rule-strong: #999;
-    --accent: #000;
-  }
-
-  @page {
-    margin: 12mm 14mm;
-  }
-
-  html,
-  body {
-    background: #fff;
-    font-size: 10pt;
-    line-height: 1.4;
-  }
-
-  .resume-head {
-    padding-bottom: 12px;
-  }
-
-  .resume-row {
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 6px 20px;
-  }
-
-  .resume-row h3 {
-    font-size: 11pt;
-  }
-
-  .resume-items {
-    gap: 12px;
-  }
-
-  .resume-item-title {
-    font-size: 12pt;
-  }
-
-  .resume-item-title span {
-    font-size: 10pt;
-  }
-
-  .resume-row .entry-points {
-    margin-top: 6px;
-  }
-
-  .entry-points li + li {
-    margin-top: 2px;
-  }
-
-  .resume-note {
-    margin-top: 6px;
-  }
-
-  .skill-list {
-    gap: 6px;
-  }
-
-  .skill-list li {
-    padding: 3px 9px;
-    font-size: 9pt;
-  }
-
-  .hero,
-  .tab-bar,
-  .site-footer,
-  .skip-link,
-  .resume-actions,
-  .resume-head h2,
-  .resume-footnote,
-  .tab-panel:not(#panel-resume) {
-    display: none !important;
-  }
-
-  #panel-resume {
-    display: block !important;
-    animation: none;
-  }
-
-  .layout {
-    display: block;
-    width: 100%;
-    padding: 0;
-  }
-
-  .resume-head::before {
-    content: "Joseph Donahue";
-    display: block;
-    width: 100%;
-    margin-bottom: 4px;
-    font: 800 24pt/1 var(--font-sans);
-    letter-spacing: -0.03em;
-  }
-
-  .resume-summary {
-    color: #222;
-  }
-
-  .entry-tag,
-  .entry-tag.is-live {
-    background: none;
-    color: #444;
-    padding: 0;
-  }
-
-  .entry-tag.is-live::before {
-    display: none;
-  }
-
-  .resume-row {
-    padding: 10px 0;
-    break-inside: avoid;
   }
 }
 
