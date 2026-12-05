@@ -126,11 +126,8 @@ for (const player of document.querySelectorAll(".video-player")) {
   });
 }
 
-// Footer year and resume printing.
+// Footer year.
 document.getElementById("year").textContent = new Date().getFullYear();
-for (const button of document.querySelectorAll("[data-print]")) {
-  button.addEventListener("click", () => window.print());
-}
 
 // Pause any playing video when switching tabs.
 for (const tab of document.querySelectorAll('[role="tab"]')) {
