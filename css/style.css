@@ -378,6 +378,17 @@ p {
 }
 
 /* Entries ---------------------------------------------------------------- */
+.entry-list {
+  display: grid;
+  gap: 16px;
+}
+
+.entry-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font: 400 15px/1.5 var(--font-sans);
+}
+
 .entry {
   padding: 28px 32px;
   border: 1px solid var(--rule);
@@ -636,6 +647,11 @@ p {
   color: var(--muted);
   font-size: 16px;
   font-weight: 500;
+}
+
+.resume-items {
+  display: grid;
+  gap: 28px;
 }
 
 .resume-row .entry-points {
@@ -1000,14 +1016,60 @@ a:focus-visible,
   }
 
   @page {
-    margin: 16mm;
+    margin: 12mm 14mm;
   }
 
   html,
   body {
     background: #fff;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .resume-head {
+    padding-bottom: 12px;
+  }
+
+  .resume-row {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 6px 20px;
+  }
+
+  .resume-row h3 {
     font-size: 11pt;
-    line-height: 1.5;
+  }
+
+  .resume-items {
+    gap: 12px;
+  }
+
+  .resume-item-title {
+    font-size: 12pt;
+  }
+
+  .resume-item-title span {
+    font-size: 10pt;
+  }
+
+  .resume-row .entry-points {
+    margin-top: 6px;
+  }
+
+  .entry-points li + li {
+    margin-top: 2px;
+  }
+
+  .resume-note {
+    margin-top: 6px;
+  }
+
+  .skill-list {
+    gap: 6px;
+  }
+
+  .skill-list li {
+    padding: 3px 9px;
+    font-size: 9pt;
   }
 
   .hero,
@@ -1036,7 +1098,8 @@ a:focus-visible,
     content: "Joseph Donahue";
     display: block;
     width: 100%;
-    font: 800 26pt/1 var(--font-sans);
+    margin-bottom: 4px;
+    font: 800 24pt/1 var(--font-sans);
     letter-spacing: -0.03em;
   }
 
@@ -1056,7 +1119,7 @@ a:focus-visible,
   }
 
   .resume-row {
-    padding: 14px 0;
+    padding: 10px 0;
     break-inside: avoid;
   }
 }
