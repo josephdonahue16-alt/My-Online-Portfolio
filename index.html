@@ -9,6 +9,13 @@
     >
     <title>Joseph Donahue | Personal Portfolio</title>
     <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Joseph Donahue | Extended Reality &amp; Software">
+    <meta property="og:description" content="Extended Reality student at Husson University building tap-to-pay kiosks and LiDAR data pipelines at CleanTrak in Boston.">
+    <meta property="og:url" content="https://josephdonahue.net/">
+    <meta property="og:image" content="https://josephdonahue.net/picture.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://josephdonahue.net/">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172433'/%3E%3Crect x='14' y='22' width='36' height='22' rx='3' fill='none' stroke='%23f0a81c' stroke-width='4'/%3E%3Ccircle cx='24' cy='33' r='3' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='3' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='33' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +24,16 @@
     <script src="javascript/index.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="hero" id="top">
       <canvas class="scan" aria-hidden="true"></canvas>
+      <div class="container site-bar">
+        <a class="monogram" href="#top" aria-label="Joseph Donahue, home">JD</a>
+        <div class="site-bar-links">
+          <a href="#resume">Resume</a>
+          <a class="site-bar-cta" href="#contact">Contact</a>
+        </div>
+      </div>
       <div class="container hero-inner">
         <div class="hero-content">
           <h1>Joseph<br>Donahue</h1>
@@ -50,7 +65,7 @@
         </div>
       </nav>
 
-      <main class="panels">
+      <main class="panels" id="main">
         <section class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
           <h2 class="sr-only">About me</h2>
           <div class="about">
@@ -148,8 +163,61 @@
         </section>
 
         <section class="tab-panel" id="panel-resume" role="tabpanel" aria-labelledby="tab-resume" tabindex="0" hidden>
-          <h2 class="sr-only">Resume</h2>
-          <p class="empty-state">My resume will be posted here soon. Need it now? <a href="#contact">Ask me for a copy</a>.</p>
+          <div class="resume">
+            <div class="resume-head">
+              <div>
+                <h2>Resume</h2>
+                <p class="resume-summary">
+                  Extended Reality student with hands-on experience shipping payment
+                  hardware integrations and managing sensor data for machine learning.
+                </p>
+              </div>
+              <div class="resume-actions">
+                <button class="button button-ghost" type="button" data-print>Print or save as PDF</button>
+              </div>
+            </div>
+
+            <section class="resume-row" aria-labelledby="resume-experience">
+              <h3 id="resume-experience">Experience</h3>
+              <div>
+                <div class="resume-item-head">
+                  <p class="resume-item-title">CleanTrak <span>Boston, MA</span></p>
+                  <span class="entry-tag is-live">Current</span>
+                </div>
+                <ul class="entry-points">
+                  <li>Built a contactless tap-to-pay kiosk that talks to the CleanTrak API and opens the wash gate when a payment is approved.</li>
+                  <li>Manage the LiDAR data pipeline behind CleanTrak’s vehicle detection models.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="resume-row" aria-labelledby="resume-education">
+              <h3 id="resume-education">Education</h3>
+              <div>
+                <div class="resume-item-head">
+                  <p class="resume-item-title">Husson University <span>B.S. in Extended Reality</span></p>
+                  <span class="entry-tag">Class of 2026</span>
+                </div>
+                <p class="resume-note">Coursework: Project Management Techniques, Game Engines 1 &amp; 2, Intro to Video Production.</p>
+              </div>
+            </section>
+
+            <section class="resume-row" aria-labelledby="resume-skills">
+              <h3 id="resume-skills">Skills</h3>
+              <ul class="skill-list">
+                <li>Unity</li>
+                <li>Unreal Engine</li>
+                <li>VR &amp; AR development</li>
+                <li>API integration</li>
+                <li>Payment kiosks</li>
+                <li>LiDAR data pipelines</li>
+                <li>Video production</li>
+                <li>Project management</li>
+              </ul>
+            </section>
+
+            <p class="resume-footnote">Need the full PDF? <a href="#contact">Send me a message</a> and I’ll email it to you.</p>
+          </div>
         </section>
 
         <section class="tab-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="0" hidden>
@@ -190,6 +258,7 @@
 
     <footer class="container site-footer">
       <p>© <span id="year">2026</span> Joseph Donahue, Boston, MA</p>
+      <p class="footer-domain">josephdonahue.net</p>
       <a href="#top">Back to top</a>
     </footer>
   </body>

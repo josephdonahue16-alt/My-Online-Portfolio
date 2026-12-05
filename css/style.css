@@ -63,6 +63,11 @@ h3 {
   text-wrap: balance;
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 h1 {
   font-size: clamp(56px, 10vw, 136px);
   font-weight: 800;
@@ -116,12 +121,73 @@ p {
   flex-direction: column;
   justify-content: space-between;
   gap: 48px;
-  padding: clamp(56px, 12dvh, 140px) 0 32px;
+  padding: clamp(40px, 9dvh, 112px) 0 32px;
 }
 
 @media (min-width: 900px) {
   .hero-inner {
-    min-height: min(84dvh, 860px);
+    min-height: min(76dvh, 780px);
+  }
+}
+
+/* Site bar ---------------------------------------------------------------- */
+.site-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.monogram {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  color: var(--ink);
+  font: 800 15px/1 var(--font-sans);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.site-bar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  font: 600 15px/1.2 var(--font-sans);
+}
+
+.site-bar-links a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.site-bar-links .site-bar-cta {
+  padding: 9px 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .monogram:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .site-bar-links a:hover {
+    color: var(--ink);
+  }
+
+  .site-bar-links .site-bar-cta:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 }
 
@@ -514,21 +580,96 @@ p {
   line-height: 1.55;
 }
 
-/* Empty state ---------------------------------------------------------- */
-.empty-state {
-  margin: 0;
-  padding: 20px 24px;
-  border: 1px dashed var(--rule-strong);
-  border-radius: var(--radius);
-  color: var(--muted);
-  font-style: italic;
-  text-align: center;
-  padding-block: 48px;
+/* Resume ----------------------------------------------------------------- */
+.resume-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-bottom: 28px;
 }
 
-.empty-state a {
-  color: var(--accent);
-  font-style: normal;
+.resume-summary {
+  max-width: 52ch;
+  margin: 12px 0 0;
+  color: #cfcfcf;
+}
+
+.button-ghost {
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.resume-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 12px 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.resume-row h3 {
+  font-size: 17px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.resume-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.resume-item-title {
+  margin: 0;
+  font: 700 19px/1.4 var(--font-sans);
+}
+
+.resume-item-title span {
+  display: block;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.resume-row .entry-points {
+  margin-top: 14px;
+}
+
+.resume-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding: 7px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font: 500 15px/1.2 var(--font-sans);
+}
+
+.resume-footnote {
+  max-width: none;
+  margin: 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 16px;
 }
 
 /* Contact ---------------------------------------------------------------- */
@@ -687,6 +828,28 @@ a:focus-visible,
   margin: 0;
 }
 
+.footer-domain {
+  color: var(--rule-strong);
+}
+
+/* Skip link --------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #000;
+  font: 600 15px/1.2 var(--font-sans);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .site-footer a {
   color: var(--muted);
 }
@@ -784,8 +947,13 @@ a:focus-visible,
     grid-template-columns: 1fr;
   }
 
-  .class-card {
+  .class-card,
+  .resume-row {
     grid-template-columns: 1fr;
+  }
+
+  .site-bar-links a:not(.site-bar-cta) {
+    display: none;
   }
 
   .flow {
@@ -818,6 +986,78 @@ a:focus-visible,
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Print: the Resume tab prints as a clean one-pager ----------------------- */
+@media print {
+  :root {
+    --ink: #000;
+    --muted: #444;
+    --rule: #ccc;
+    --rule-strong: #999;
+    --accent: #000;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .hero,
+  .tab-bar,
+  .site-footer,
+  .skip-link,
+  .resume-actions,
+  .resume-head h2,
+  .resume-footnote,
+  .tab-panel:not(#panel-resume) {
+    display: none !important;
+  }
+
+  #panel-resume {
+    display: block !important;
+    animation: none;
+  }
+
+  .layout {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+
+  .resume-head::before {
+    content: "Joseph Donahue";
+    display: block;
+    width: 100%;
+    font: 800 26pt/1 var(--font-sans);
+    letter-spacing: -0.03em;
+  }
+
+  .resume-summary {
+    color: #222;
+  }
+
+  .entry-tag,
+  .entry-tag.is-live {
+    background: none;
+    color: #444;
+    padding: 0;
+  }
+
+  .entry-tag.is-live::before {
+    display: none;
+  }
+
+  .resume-row {
+    padding: 14px 0;
+    break-inside: avoid;
   }
 }
 
