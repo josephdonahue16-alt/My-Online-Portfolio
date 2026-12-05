@@ -964,6 +964,84 @@ a:focus-visible,
   }
 }
 
+/* LinkedIn badge (shared, injected by javascript/linkedin-badge.js) ------ */
+:root {
+  --badge-size: 48px;
+  --badge-gap: 20px;
+  --linkedin-blue: #0a66c2;
+}
+
+/* Reserve room under the last content so the badge never covers the footer. */
+.has-linkedin-badge body {
+  padding-bottom: calc(var(--badge-size) + var(--badge-gap));
+}
+
+.linkedin-badge {
+  position: fixed;
+  bottom: max(var(--badge-gap), env(safe-area-inset-bottom));
+  left: max(var(--badge-gap), env(safe-area-inset-left));
+  z-index: 20;
+  display: grid;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  place-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: rgba(18, 18, 18, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.9);
+  transition: transform 0.18s ease-out, color 0.15s, border-color 0.15s;
+}
+
+.linkedin-badge-tip {
+  position: absolute;
+  bottom: 50%;
+  left: calc(100% + 12px);
+  padding: 8px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1.2 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-4px, 50%);
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+@media (hover: hover) {
+  .linkedin-badge:hover {
+    border-color: var(--linkedin-blue);
+    color: var(--linkedin-blue);
+    transform: translateY(-3px);
+  }
+
+  .linkedin-badge:hover .linkedin-badge-tip {
+    opacity: 1;
+    transform: translate(0, 50%);
+  }
+}
+
+.linkedin-badge:focus-visible .linkedin-badge-tip {
+  opacity: 1;
+  transform: translate(0, 50%);
+}
+
+.linkedin-badge:active {
+  transform: translateY(0) scale(0.96);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --badge-size: 44px;
+    --badge-gap: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
