@@ -120,14 +120,6 @@
             </div>
           </div>
 
-          <h3 class="subsection-title">Independent project</h3>
-          <div class="video-player">
-            <video id="school-video" src="files/independent.mp4" poster="files/independent-poster.jpg" preload="none" playsinline></video>
-            <button class="video-play" type="button" aria-label="Play video">
-              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            </button>
-          </div>
-
           <h3 class="subsection-title">Class projects</h3>
           <div class="project-list">
             <article class="project">
@@ -175,6 +167,22 @@
 
             <article class="project">
               <div class="project-text">
+                <h4>Western town game in Unity</h4>
+                <p class="project-meta">Final Unity project, Spring 2025</p>
+                <p>A third-person game set in a stylized Western town, built in Unity 6. You play as a cowboy with a health bar, moving through the streets past poison bottles and other pickups. The video plays through the game, then walks through how it’s built: a follow camera script, health logic wired up in Visual Scripting, NavMesh navigation, and the C# scripts behind it.</p>
+              </div>
+              <div class="project-media">
+                <div class="video-player" style="--ar: 1280 / 720">
+                  <video src="files/school/unity-final-project.mp4" poster="files/school/unity-final-project.jpg" preload="none" playsinline></video>
+                  <button class="video-play" type="button" aria-label="Play video: Unity final project">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-text">
                 <h4>AR Jenga</h4>
                 <p class="project-meta">Spring 2025</p>
                 <p>A mixed-reality Jenga game for a VR headset. The video covers research into existing AR Jenga games, outside user testing with survey results, and why I chose the engine I built it in.</p>
@@ -183,6 +191,22 @@
                 <div class="video-player" style="--ar: 1280 / 738">
                   <video src="files/school/spring-2025-project.mp4" poster="files/school/spring-2025-project.jpg" preload="none" playsinline></video>
                   <button class="video-play" type="button" aria-label="Play video: AR Jenga project video">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-text">
+                <h4>Independent film project</h4>
+                <p class="project-meta">Video Production 1</p>
+                <p>An independent video I made for Video Production 1 to put camera work and storyboarding into practice. I storyboarded the shots before filming, then used that plan to guide framing, camera angles, and movement so each scene tells its part of the story visually.</p>
+              </div>
+              <div class="project-media">
+                <div class="video-player" style="--ar: 16 / 9">
+                  <video id="school-video" src="files/independent.mp4" poster="files/independent-poster.jpg" preload="none" playsinline></video>
+                  <button class="video-play" type="button" aria-label="Play video: Independent film project">
                     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
                   </button>
                 </div>
@@ -206,22 +230,61 @@
             </article>
           </div>
 
-          <h3 class="subsection-title">Highlighted classes</h3>
-          <!-- To add a class: copy one <li class="class-card"> block and change the text. -->
-          <ul class="class-list">
-            <li class="class-card">
-              <p class="class-name">Project Management Techniques</p>
-              <p class="class-description">Learned how to become a project manager, along with techniques and best practices for running projects.</p>
-            </li>
-            <li class="class-card">
-              <p class="class-name">Game Engines 1 &amp; 2</p>
-              <p class="class-description">Learned to build in Unity and Unreal Engine.</p>
-            </li>
-            <li class="class-card">
-              <p class="class-name">Intro to Video Production</p>
-              <p class="class-description">Learned basic video production practices and photography.</p>
-            </li>
-          </ul>
+          <h3 class="subsection-title">Coursework</h3>
+          <!-- To add a class: copy one <li class="course"> block into the right group.
+               Levels (I, II, III) go in <span class="course-levels">. -->
+          <div class="course-groups">
+            <section class="course-group" aria-label="Extended reality">
+              <h4>Extended reality</h4>
+              <ul class="course-list">
+                <li class="course">
+                  <p class="course-name">Extended Reality<span class="course-levels" aria-label="Levels I, II and III"><span>I</span><span>II</span><span>III</span></span></p>
+                </li>
+                <li class="course">
+                  <p class="course-name">Programming Principles for Augmented Reality</p>
+                </li>
+              </ul>
+            </section>
+            <section class="course-group" aria-label="Game engines and 3D">
+              <h4>Game engines &amp; 3D</h4>
+              <ul class="course-list">
+                <li class="course">
+                  <p class="course-name">Game Engines<span class="course-levels" aria-label="Levels I and II"><span>I</span><span>II</span></span></p>
+                </li>
+                <li class="course">
+                  <p class="course-name">3D Modeling<span class="course-levels" aria-label="Levels I and II"><span>I</span><span>II</span></span></p>
+                </li>
+              </ul>
+            </section>
+            <section class="course-group" aria-label="Software development">
+              <h4>Software development</h4>
+              <ul class="course-list">
+                <li class="course">
+                  <p class="course-name">Introduction to Computer Programming<span class="course-levels" aria-label="Levels I and II"><span>I</span><span>II</span></span></p>
+                </li>
+                <li class="course">
+                  <p class="course-name">Introduction to iOS App Development</p>
+                </li>
+                <li class="course">
+                  <p class="course-name">Web Design &amp; Development</p>
+                </li>
+              </ul>
+            </section>
+            <section class="course-group" aria-label="Design, media and management">
+              <h4>Design, media &amp; management</h4>
+              <ul class="course-list">
+                <li class="course">
+                  <p class="course-name">User Experience Design</p>
+                </li>
+                <li class="course">
+                  <p class="course-name">Intro to Video Production</p>
+                </li>
+                <li class="course">
+                  <p class="course-name">Project Management Techniques</p>
+                </li>
+              </ul>
+            </section>
+          </div>
         </section>
 
         <section class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" tabindex="0" hidden>
@@ -276,34 +339,64 @@
             </article>
           </div>
 
-          <h3 class="subsection-title">How the tap-to-pay kiosk works</h3>
-          <ol class="flow">
-            <li class="flow-step">
-              <p class="flow-title">Tap</p>
-              <p class="flow-text">A customer taps a card or phone on the kiosk reader.</p>
-            </li>
-            <li class="flow-step">
-              <p class="flow-title">Approve</p>
-              <p class="flow-text">The payment processor approves or declines the charge.</p>
-            </li>
-            <li class="flow-step">
-              <p class="flow-title">Notify</p>
-              <p class="flow-text">On approval, the kiosk sends the wash order to the CleanTrak API.</p>
-            </li>
-            <li class="flow-step">
-              <p class="flow-title">Open</p>
-              <p class="flow-text">CleanTrak opens the gate and the car pulls into the wash.</p>
-            </li>
-          </ol>
-
-          <h3 class="subsection-title">The kiosk in action</h3>
-          <div class="project-media project-media-portrait">
-            <div class="video-player" style="--ar: 592 / 1280">
-                  <video src="files/work/tap-to-pay-kiosk-demo.mp4" poster="files/work/tap-to-pay-kiosk-demo.jpg" preload="none" playsinline></video>
-                  <button class="video-play" type="button" aria-label="Play video: Tap-to-pay kiosk demo">
-                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-                  </button>
+          <h3 class="subsection-title">Projects at CleanTrak</h3>
+          <div class="showcase-list">
+            <article class="showcase" id="tap-to-pay" aria-labelledby="tap-to-pay-title">
+              <header class="showcase-head">
+                <h4 id="tap-to-pay-title">Tap-to-pay kiosk</h4>
+                <p class="project-meta">Contactless payment that opens the car wash gate</p>
+              </header>
+              <div class="showcase-body showcase-kiosk">
+                <figure class="showcase-video">
+                  <div class="video-player" style="--ar: 592 / 1280">
+                    <video src="files/work/tap-to-pay-kiosk-demo.mp4" poster="files/work/tap-to-pay-kiosk-demo.jpg" preload="none" playsinline></video>
+                    <button class="video-play" type="button" aria-label="Play video: Tap-to-pay kiosk demo">
+                      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                  <figcaption>The kiosk in use at a car wash</figcaption>
+                </figure>
+                <div class="showcase-text">
+                  <p>I built a contactless kiosk that lets drivers pay for a wash by tapping a card or phone. When the payment is approved, the kiosk sends the order to the CleanTrak API, which opens the gate.</p>
+                  <h5 class="showcase-label">How it works</h5>
+                  <ol class="flow flow-vertical">
+                    <li class="flow-step">
+                      <p class="flow-title">Tap</p>
+                      <p class="flow-text">The driver picks a wash and taps a card or phone on the reader.</p>
+                    </li>
+                    <li class="flow-step">
+                      <p class="flow-title">Approve</p>
+                      <p class="flow-text">The payment processor approves or declines the charge.</p>
+                    </li>
+                    <li class="flow-step">
+                      <p class="flow-title">Notify</p>
+                      <p class="flow-text">On approval, the kiosk sends the wash order to the CleanTrak API.</p>
+                    </li>
+                    <li class="flow-step">
+                      <p class="flow-title">Open</p>
+                      <p class="flow-text">CleanTrak opens the gate and the car pulls into the wash.</p>
+                    </li>
+                  </ol>
                 </div>
+              </div>
+            </article>
+
+            <article class="showcase" id="lidar-labeling" aria-labelledby="lidar-labeling-title">
+              <header class="showcase-head">
+                <h4 id="lidar-labeling-title">LiDAR labeling for AI training</h4>
+                <p class="project-meta">Training data for the vehicle detection models</p>
+              </header>
+              <div class="showcase-body">
+                <figure class="labeling-figure">
+                  <img src="files/work/lidar-labeling.png" alt="Top-down LiDAR scan with a blue bounding box drawn around each of five vehicles" width="1120" height="226" loading="lazy">
+                  <figcaption>A labeled top-down LiDAR scan. Each blue box marks one vehicle.</figcaption>
+                </figure>
+                <div class="showcase-text">
+                  <p>CleanTrak’s vehicle detection models learn from LiDAR scans, and they’re only as good as the examples they’re trained on. Part of my work is building that training data: going through scans and drawing a bounding box around every vehicle so the model learns exactly what a car looks like to the sensor, and what it doesn’t.</p>
+                  <p>Labeled scans go through the LiDAR data pipeline I manage and into model training. When detection accuracy slips, I go back to the data to find the cases the model gets wrong, label more examples like them, and retrain, so detection keeps getting more reliable in real-world conditions.</p>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 

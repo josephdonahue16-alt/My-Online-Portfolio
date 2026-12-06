@@ -492,30 +492,71 @@ p {
   margin: 56px 0 20px;
 }
 
-/* Classes: rows, not cards */
-.class-list {
+/* Coursework: classes grouped by subject ------------------------------ */
+.course-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.course-group {
+  padding: 24px 28px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.course-group h4 {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font: 600 15px/1.3 var(--font-sans);
+}
+
+.course-list {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.course {
+  padding: 12px 0;
+}
+
+.course + .course {
   border-top: 1px solid var(--rule);
 }
 
-.class-card {
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) 2fr;
-  gap: 6px 32px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--rule);
+.course-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font: 600 17px/1.35 var(--font-sans);
 }
 
-.class-name {
-  margin: 0;
-  font: 600 17px/1.4 var(--font-sans);
+.course-levels {
+  display: inline-flex;
+  gap: 4px;
 }
 
-.class-description {
-  margin: 0;
+.course-levels span {
+  display: inline-grid;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 6px;
+  place-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
   color: var(--muted);
+  font: 600 12px/1 var(--font-sans);
+  font-variant-numeric: lining-nums;
+}
+
+@media (max-width: 1099px) {
+  .course-groups {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Video ------------------------------------------------------------------ */
@@ -672,6 +713,27 @@ p {
   }
 }
 
+/* LiDAR labeling --------------------------------------------------------- */
+.labeling-figure {
+  margin: 0 0 24px;
+}
+
+.labeling-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
+.labeling-figure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 500 14px/1.4 var(--font-sans);
+}
+
+
 /* Kiosk flow: a real sequence, so it's numbered ------------------------- */
 .flow {
   display: grid;
@@ -792,6 +854,107 @@ p {
   padding-top: 24px;
   color: var(--muted);
   font-size: 16px;
+}
+
+/* CleanTrak project cards ---------------------------------------------- */
+.showcase-list {
+  display: grid;
+  gap: 16px;
+}
+
+.showcase {
+  padding: 28px 32px 32px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.showcase h4 {
+  margin: 0;
+  font: 700 21px/1.25 var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+.showcase-head {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.showcase-head .project-meta {
+  margin-bottom: 0;
+}
+
+.showcase-text p {
+  color: #cfcfcf;
+}
+
+.showcase-label {
+  margin: 28px 0 16px;
+  font: 700 17px/1.3 var(--font-sans);
+}
+
+.showcase-kiosk {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+.showcase-video {
+  margin: 0;
+}
+
+.showcase-video figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 500 14px/1.4 var(--font-sans);
+}
+
+/* Steps stacked vertically with a connecting line. */
+.flow-vertical {
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.flow-vertical .flow-step {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  column-gap: 16px;
+  padding: 0;
+}
+
+.flow-vertical .flow-step::before {
+  grid-row: span 2;
+  margin: 0;
+  background: var(--surface);
+}
+
+.flow-vertical .flow-step:last-child::before {
+  background: var(--accent);
+}
+
+.flow-vertical .flow-step:not(:last-child)::after {
+  top: 36px;
+  right: auto;
+  bottom: -22px;
+  left: 17px;
+  width: 2px;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .showcase {
+    padding: 22px 20px 24px;
+  }
+
+  .showcase-kiosk {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-video {
+    max-width: 260px;
+  }
 }
 
 /* Contact ---------------------------------------------------------------- */
@@ -1069,9 +1232,6 @@ a:focus-visible,
     grid-template-columns: 1fr;
   }
 
-  .class-card {
-    grid-template-columns: 1fr;
-  }
 
   .site-bar-links a:not(.site-bar-cta) {
     display: none;
