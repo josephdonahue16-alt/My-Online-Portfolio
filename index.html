@@ -13,10 +13,19 @@
     <meta property="og:title" content="Joseph Donahue | Extended Reality &amp; Software">
     <meta property="og:description" content="Joining CleanTrak full-time in Boston after graduating from Husson University in Extended Reality, working on machine learning for vehicle detection.">
     <meta property="og:url" content="https://josephdonahue.net/">
-    <meta property="og:image" content="https://josephdonahue.net/picture.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://josephdonahue.net/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="JD logo">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://josephdonahue.net/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172433'/%3E%3Crect x='14' y='22' width='36' height='22' rx='3' fill='none' stroke='%23f0a81c' stroke-width='4'/%3E%3Ccircle cx='24' cy='33' r='3' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='33' r='3' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='33' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebSite","name":"Joseph Donahue","url":"https://josephdonahue.net/","image":"https://josephdonahue.net/favicon-192.png"}
+    </script>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -119,6 +128,84 @@
             </button>
           </div>
 
+          <h3 class="subsection-title">Class projects</h3>
+          <div class="project-list">
+            <article class="project">
+              <div class="project-text">
+                <h4>Full-body motion capture bowling</h4>
+                <p class="project-meta">XR 377, Fall 2025</p>
+                <p>A team bowling game in Unreal Engine driven by Captury Live and Motive motion capture, built to show students on Husson tours what XR can do. I was the capture test subject, researched assets, and documented the build.</p>
+                <div class="project-links">
+                  <a class="text-link" href="files/school/xr377-captury-bowling-documentation.pdf" target="_blank" rel="noopener">Read the project documentation (PDF)</a>
+                </div>
+              </div>
+              <a class="project-doc" href="files/school/xr377-captury-bowling-documentation.pdf" target="_blank" rel="noopener" aria-label="Open the XR 377 project documentation PDF">
+                <img src="files/school/xr377-captury-bowling.jpg" alt="Classmates testing the motion capture bowling game on a large curved screen" width="1280" height="1037" loading="lazy">
+                <span class="project-doc-badge">PDF, 6 pages</span>
+              </a>
+            </article>
+
+            <article class="project">
+              <div class="project-text">
+                <h4>AR measuring app</h4>
+                <p class="project-meta">Lab 14 final project</p>
+                <p>An iPhone app built in Swift with ARKit: tap two points on a real surface and it measures the distance between them in inches. The demo shows it in use, and the presentation walks through the code in Xcode.</p>
+              </div>
+              <div class="project-media project-media-pair">
+                <figure style="--ar: 440 / 960">
+                  <div class="video-player" style="--ar: 440 / 960">
+                  <video src="files/school/arcore-demo.mp4" poster="files/school/arcore-demo.jpg" preload="none" playsinline></video>
+                  <button class="video-play" type="button" aria-label="Play video: AR measuring app demo">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+                  <figcaption>Demo, 1 min</figcaption>
+                </figure>
+                <figure style="--ar: 1268 / 728">
+                  <div class="video-player" style="--ar: 1268 / 728">
+                  <video src="files/school/arcore-final-presentation.mp4" poster="files/school/arcore-final-presentation.jpg" preload="none" playsinline></video>
+                  <button class="video-play" type="button" aria-label="Play video: AR measuring app code walkthrough">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+                  <figcaption>Code walkthrough, 10 min</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-text">
+                <h4>AR Jenga</h4>
+                <p class="project-meta">Spring 2025</p>
+                <p>A mixed-reality Jenga game for a VR headset. The video covers research into existing AR Jenga games, outside user testing with survey results, and why I chose the engine I built it in.</p>
+              </div>
+              <div class="project-media">
+                <div class="video-player" style="--ar: 1280 / 738">
+                  <video src="files/school/spring-2025-project.mp4" poster="files/school/spring-2025-project.jpg" preload="none" playsinline></video>
+                  <button class="video-play" type="button" aria-label="Play video: AR Jenga project video">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-text">
+                <h4>Inside a PC, in VR</h4>
+                <p class="project-meta">XR 177, Fall 2023</p>
+                <p>A VR walkthrough built from a 3D scan of a real PC. Remove the box covering each part, read a short explanation of what it does, then press the matching colored button to move on to the next one.</p>
+              </div>
+              <div class="project-media">
+                <div class="video-player" style="--ar: 1280 / 604">
+                  <video src="files/school/xr177-final-video-fa2023.mp4" poster="files/school/xr177-final-video-fa2023.jpg" preload="none" playsinline></video>
+                  <button class="video-play" type="button" aria-label="Play video: VR PC parts project video">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
           <h3 class="subsection-title">Highlighted classes</h3>
           <!-- To add a class: copy one <li class="class-card"> block and change the text. -->
           <ul class="class-list">
@@ -208,6 +295,16 @@
               <p class="flow-text">CleanTrak opens the gate and the car pulls into the wash.</p>
             </li>
           </ol>
+
+          <h3 class="subsection-title">The kiosk in action</h3>
+          <div class="project-media project-media-portrait">
+            <div class="video-player" style="--ar: 592 / 1280">
+                  <video src="files/work/tap-to-pay-kiosk-demo.mp4" poster="files/work/tap-to-pay-kiosk-demo.jpg" preload="none" playsinline></video>
+                  <button class="video-play" type="button" aria-label="Play video: Tap-to-pay kiosk demo">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+          </div>
         </section>
 
         <section class="tab-panel" id="panel-resume" role="tabpanel" aria-labelledby="tab-resume" tabindex="0" hidden>

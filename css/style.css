@@ -532,7 +532,8 @@ p {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--ar, 16 / 9);
+  object-fit: contain;
   cursor: pointer;
 }
 
@@ -570,6 +571,105 @@ p {
 
 .video-player.is-playing .video-play {
   display: none;
+}
+
+/* Class projects --------------------------------------------------------- */
+.project-list {
+  display: grid;
+  gap: 56px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 20px clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.project h4 {
+  margin: 0;
+  font: 700 21px/1.25 var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+.project-meta {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font: 500 15px/1.4 var(--font-sans);
+}
+
+.project-text p:not(.project-meta) {
+  color: #cfcfcf;
+}
+
+.project-links {
+  margin-top: 4px;
+}
+
+.project-media .video-player {
+  max-width: none;
+}
+
+/* Two videos side by side at the same height (portrait demo + landscape walkthrough). */
+.project-media-pair {
+  display: flex;
+  gap: 12px;
+}
+
+.project-media-pair figure {
+  flex: var(--ar) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.project-media-pair figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font: 500 14px/1.4 var(--font-sans);
+}
+
+.project-media-portrait {
+  max-width: 320px;
+}
+
+.project-doc {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+}
+
+.project-doc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.3s ease-out;
+}
+
+.project-doc-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.78);
+  color: var(--ink);
+  font: 600 14px/1.2 var(--font-sans);
+}
+
+@media (hover: hover) {
+  .project-doc:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 1099px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Kiosk flow: a real sequence, so it's numbered ------------------------- */
