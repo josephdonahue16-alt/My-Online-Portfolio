@@ -80,16 +80,25 @@ contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const submitButton = contactForm.querySelector('button[type="submit"]');
+  const fields = contactForm.querySelectorAll("input, textarea");
+  const body = new FormData(contactForm);
+
   submitButton.disabled = true;
   submitButton.textContent = "Sending…";
-  formStatus.className = "form-status";
-  formStatus.textContent = "";
+  for (const field of fields) field.readOnly = true;
+  formStatus.className = "form-status is-pending";
+  formStatus.textContent = "Sending your message. This can take up to a minute, so please keep this page open.";
+
+  // FormSubmit can take 30+ seconds to respond; give up after 90 so the form never hangs.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 90000);
 
   try {
     const response = await fetch(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
       method: "POST",
       headers: { Accept: "application/json" },
-      body: new FormData(contactForm),
+      body,
+      signal: controller.signal,
     });
     const result = await response.json().catch(() => ({}));
 
@@ -98,12 +107,17 @@ contactForm.addEventListener("submit", async (event) => {
     }
 
     contactForm.reset();
-    formStatus.classList.add("is-success");
-    formStatus.textContent = "Thanks! Your message has been sent.";
-  } catch {
-    formStatus.classList.add("is-error");
-    formStatus.textContent = "Sorry, your message couldn’t be sent. Please try again in a moment.";
+    formStatus.className = "form-status is-success";
+    formStatus.textContent = "Message sent. Thanks! I’ll reply by email.";
+  } catch (error) {
+    formStatus.className = "form-status is-error";
+    formStatus.textContent =
+      error.name === "AbortError"
+        ? "The message didn’t go through: the mail service took too long to respond. Your text is still here, so press Send message to try again."
+        : "The message didn’t go through. Check your connection, then press Send message to try again.";
   } finally {
+    clearTimeout(timeout);
+    for (const field of fields) field.readOnly = false;
     submitButton.disabled = false;
     submitButton.textContent = "Send message";
   }
